@@ -1,154 +1,122 @@
-<p align="center">
-  <img src="apps/web/public/openrive.png" width="800" alt="OpenRive logo" />
-</p>
+<div align="center">
+  <img src="apps/web/public/logo.svg" alt="OpenRive Logo" width="72" height="72" />
+  <h1>OpenRive</h1>
+  <p><strong>An open-source, local-first editor, CLI, and MCP server for Rive (<code>.riv</code>) animations.</strong></p>
+  <p>Design vector animations, build state machines, or generate interactive UIs with AI agents—exporting native <code>.riv</code> files that run across Web, React, Flutter, iOS, Android, and game engines with zero cloud lock-in.</p>
 
-<h1 align="center">OpenRive</h1>
+  <p>
+    <a href="https://github.com/UpstandPlatform/OpenRive/releases"><img src="https://img.shields.io/github/v/release/UpstandPlatform/OpenRive?style=flat-square" alt="Latest Release" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License" /></a>
+    <a href="https://github.com/UpstandPlatform/OpenRive/stargazers"><img src="https://img.shields.io/github/stars/UpstandPlatform/OpenRive?style=flat-square" alt="GitHub Stars" /></a>
+  </p>
 
-<p align="center">
-  An open-source, local-first editor for <a href="https://rive.app">Rive</a> <code>.riv</code> animations.<br/>
-  Design, animate, build state machines, and export files that play in every official Rive runtime.<br/>
-  No accounts. No cloud. Your files stay on your machine or your own server.
-</p>
-
-
-<p align="center">
-  <img src="apps/web/public/demo.png" width="800" alt="OpenRive logo" />
-</p>
-
-<p align="center">
-  <a href="docs/running-locally.md">Run locally</a> ·
-  <a href="docs/self-hosting.md">Self-host</a> ·
-  <a href="docs/README.md">Documentation</a> ·
-  <a href="contribution/ai-collaboration.md">AI skills</a> ·
-  <a href="CONTRIBUTING.md">Contribute</a> ·
-  <a href="#donations">Donate</a>
-</p>
-
-<p align="center">
-  <a href="https://skills.sh/UpstandPlatform/OpenRive"><img src="https://skills.sh/b/UpstandPlatform/OpenRive" alt="Install OpenRive agent skills from skills.sh" /></a>
-</p>
-
+  <p>
+    <a href="https://openrive.upstand.dev/?utm_source=github&utm_medium=readme&utm_campaign=hero_demo"><strong>Try Live Web Demo →</strong></a> ·
+    <a href="#quickstart-in-3-steps">Quickstart</a> ·
+    <a href="#self-hosting-with-docker">Self-Host</a> ·
+    <a href="#documentation">Docs</a>
+  </p>
+</div>
 
 ---
 
-## Why OpenRive
+## Quickstart in 3 Steps
 
-- **Real `.riv` files.** OpenRive reads and writes the actual Rive runtime format. The reader/writer is generated from
-  [rive-runtime](https://github.com/rive-app/rive-runtime)'s type definitions, and unmodified files round-trip byte for
-  byte. This is checked against the runtime's 437 test files.
-- **Official rendering.** The canvas is drawn by the official Rive WASM runtime, served locally, so what you see is what
-  your app shows. Rive's SDKs are also vendored as git submodules, so you can patch and build the runtime yourself
-  ([docs](docs/rive-sdk.md)).
-- **Local and login-free.** Projects live in PostgreSQL — embedded on your machine, a server when you self-host. Local
-  users with roles replace accounts, and an optional access token protects a shared instance.
-- **Everywhere you work.** A web app, a desktop build (Electrobun), a terminal UI, an MCP server for AI assistants and
-  a REST API, all sharing one editing core.
+Run OpenRive locally in under two minutes. **No external database setup is required**—OpenRive boots an embedded PostgreSQL instance automatically until you configure `DATABASE_URL`.
 
-## Features
-
-| | |
-| --- | --- |
-| **Design** | Artboards, shapes (rectangle, ellipse, triangle, polygon, star), pen paths with vertex editing, groups, text with embedded fonts, fills and strokes (solid, linear and radial gradients), trim paths, blend modes, clipping, distance constraints |
-| **Assets** | Assets tab: import PNG/JPG/WebP images (embedded in the `.riv`), SVGs (converted to editable vector shapes) and fonts; drag onto the canvas |
-| **Animate** | Timelines with auto-keying, keyframe editing, hold, linear and cubic easing with a curve editor, ping-pong and loops, 1D blend states |
-| **Interactivity** | State machines with layers, transitions, property conditions, pointer and Rive event listeners, align-to-pointer actions, live preview on the stage |
-| **Data binding** | Artboard view models with editable number, boolean, trigger, string and color properties that drive transitions, listeners and your app — plus one-click conversion of Rive's deprecated state machine inputs ([docs](docs/data-binding.md)) |
-| **Theme colors** | Define colors once, link fills, strokes and keyframes to them, and switch themes (Light/Dark) to recolor the whole file |
-| **Code** | Automation scripts (JavaScript on the OpenRive API) and ready-to-paste embed code for Web, React, Flutter, iOS and Android |
-| **Templates** | Interactive OpenRive logo, Upstand logo, bouncing ball, button, toggle, spinner, star, text and themes, plus two example files (off-road car, death knight) |
-| **Productivity** | Smart guides, ruler guides, 60+ rebindable keyboard shortcuts, context menus everywhere, editing presets, undo/redo, copy/paste between files |
-| **Preview** | Full-screen preview with state machine inputs, view model (data binding) controls and an event log; export it as a standalone bundle (`index.html` + `index.js` + runtime) that plays anywhere ([docs](docs/preview-bundles.md)) |
-| **Team** | Local users when running solo; sign-in with passwords, an admin dashboard and enforced Admin / Editor / Viewer roles when self-hosted |
-| **Tools** | `openrive` terminal UI and CLI, MCP server (42 tools), REST API, Docker, desktop builds |
-| **Stack** | Bun · Next.js 16 · React 19 · Zustand · Drizzle ORM + PostgreSQL · zod · Turborepo ([Better-T-Stack](https://better-t-stack.dev)) |
-
-## Quick start
+**Prerequisites:** [Bun 1.4+](https://bun.sh/)
 
 ```bash
-git clone https://github.com/UpstandPlatform/OpenRive.git
-cd OpenRive
+git clone https://github.com/UpstandPlatform/OpenRive.git && cd OpenRive
 bun install
 bun run dev
 ```
 
-Open http://localhost:3000. On first run you'll find an interactive **Welcome to OpenRive** project: move your mouse
-over the logo's eye. No database to set up — OpenRive runs an embedded PostgreSQL until you point `DATABASE_URL` at a
-server.
+Open `http://localhost:3000`. You will land directly in an interactive **Welcome to OpenRive** workspace (move your cursor over the logo's eye to test the live state machine).
 
-Needs [Bun](https://bun.sh) 1.4+. Full guide: **[Running locally](docs/running-locally.md)**
+---
 
-## Desktop app
+## Why Developers Choose OpenRive
 
-Prebuilt installers for macOS, Windows and Linux are attached to every release, or build your own:
+*   **Byte-for-Byte Official `.riv` Compatibility:** The reader/writer is generated directly from `rive-runtime` type definitions and verified against 437 official runtime test files.
+*   **Official Rive WASM Rendering:** The viewport renders using the official Rive WASM runtime served locally, guaranteeing that editor previews match production apps identically.
+*   **Local-First & Login-Free:** Projects persist in local PostgreSQL on your machine or self-hosted server—no mandatory accounts, telemetry, or cloud sync.
+*   **Multi-Surface Workflow:** Edit visually in the Web or Desktop app (macOS, Windows, Linux), automate via the Terminal UI/CLI, or connect AI agents via a 42-tool MCP server.
+
+---
+
+## Run Anywhere: Desktop, CLI, MCP, or Docker
+
+### Desktop App (macOS, Windows, Linux)
+Download prebuilt installers from [GitHub Releases](https://github.com/UpstandPlatform/OpenRive/releases), or compile locally:
 
 ```bash
 bun run build:desktop
 ```
 
-Full guide: **[Desktop app](docs/desktop.md)**
-
-## Terminal UI
-
-```bash
-bun run cli            # or `openrive` after `bun link`
-```
-
-An [OpenTUI](https://opentui.com) interface for browsing, creating, exporting and deleting projects — plus the same
-scriptable commands (`openrive new`, `export`, `validate`, `users`, `db status`). See **[CLI](docs/cli.md)**.
-
-## Self-hosting
+### Terminal UI & Scriptable CLI
+Browse, create, validate, and export `.riv` files headlessly from your terminal or CI pipeline:
 
 ```bash
-cp .env.example .env            # set OPENRIVE_ACCESS_TOKEN and POSTGRES_PASSWORD
-docker compose up -d            # OpenRive + PostgreSQL
+bun run cli
+# Or link globally to run `openrive new`, `openrive export`, and `openrive validate`
+bun link
 ```
 
-That pulls `ghcr.io/upstandplatform/openrive` (amd64 and arm64, no sign-in needed), so nothing is compiled on the
-server. Works with Docker Desktop on Windows, macOS and Linux, or any server running Docker. A single-container
-file-storage variant is also available (`docker-compose.standalone.yml`).
+### AI Agent Integration (MCP Server & Skills)
+OpenRive ships with a **42-tool Model Context Protocol (MCP) server** and agent skills so Claude Code, Cursor, or custom agents can generate and inspect `.riv` animations programmatically:
 
-Full guide: **[Self-hosting](docs/self-hosting.md)**
+```bash
+npx skills add https://skills.sh/upstandplatform/openrive?utm_source=github&utm_medium=readme&utm_campaign=ai_skills
+```
+
+### Self-Hosting with Docker
+Deploy a shared team instance with password auth, Admin/Editor/Viewer roles, and prebuilt `amd64`/`arm64` images:
+
+```bash
+cp .env.example .env # Set OPENRIVE_ACCESS_TOKEN and POSTGRES_PASSWORD
+docker compose up -d
+```
+
+*(Prefer single-container file storage without PostgreSQL? Run `docker compose -f docker-compose.standalone.yml up -d`.)*
+
+---
+
+## Core Capabilities
+
+| Capability | What You Get |
+| :--- | :--- |
+| **Vector Design** | Artboards, parametric shapes, pen tool with vertex editing, trim paths, blend modes, clipping, distance constraints, and SVG/PNG/WebP/font imports. |
+| **Timeline Animation** | Multi-track timelines with auto-keying, cubic Bezier curve editor, hold/linear easing, ping-pong loops, and 1D blend states. |
+| **State Machines** | Multi-layer state machines with property conditions, pointer/Rive event listeners, align-to-pointer actions, and live interactive stage preview. |
+| **Data Binding & Themes** | Artboard view models (number, boolean, trigger, string, color), one-click migration from legacy inputs, and Light/Dark theme color tokens. |
+| **Code & Export** | JavaScript automation API, copy-paste integration snippets (Web, React, Flutter, iOS, Android), and standalone HTML/JS/WASM preview bundles. |
+
+---
 
 ## Documentation
 
-All docs live in [`docs/`](docs/README.md):
+Full guides live in [`docs/`](docs/):
 
-- [Running locally](docs/running-locally.md) · [Self-hosting](docs/self-hosting.md) · [Desktop app](docs/desktop.md) · [Configuration](docs/configuration.md) · [Storage & PostgreSQL](docs/storage.md)
-- [User guide](docs/user-guide.md) · [Keyboard shortcuts](docs/shortcuts.md) · [Templates](docs/templates.md) · [Theme colors](docs/theme-colors.md) · [Text & assets](docs/text-and-assets.md) · [Code panel](docs/code-panel.md)
-- [CLI & terminal UI](docs/cli.md) · [MCP server](docs/mcp.md) · [REST API](docs/rest-api.md)
-- [AI agent skills](contribution/ai-collaboration.md) · [Preview bundles](docs/preview-bundles.md)
-- [Architecture](docs/architecture.md) · [The .riv format](docs/file-format.md) · [Troubleshooting](docs/troubleshooting.md)
+*   **Setup & Deployment:** [Running Locally](docs/running-locally.md) · [Self-Hosting](docs/self-hosting.md) · [Desktop App](docs/desktop-app.md) · [Configuration](docs/configuration.md) · [Storage & PostgreSQL](docs/storage-postgresql.md)
+*   **Editor & Workflow:** [User Guide](docs/user-guide.md) · [Templates](docs/templates.md) · [Theme Colors](docs/theme-colors.md) · [Text & Assets](docs/text-assets.md) · [Keyboard Shortcuts](docs/keyboard-shortcuts.md)
+*   **Automation & Internals:** [MCP Server](docs/mcp-server.md) · [AI Agent Skills](docs/ai-agent-skills.md) · [CLI & Terminal UI](docs/cli.md) · [REST API](docs/rest-api.md) · [The `.riv` Format](docs/riv-format.md) · [Architecture](docs/architecture.md)
 
-## Contributing
+---
 
-Contributions of all sizes are welcome: bug reports, templates, docs, features and file-format coverage.
+## Contributing & Support
 
-- Start with **[CONTRIBUTING.md](CONTRIBUTING.md)**
-- Read the [Code of Conduct](CODE_OF_CONDUCT.md) before participating and use the [Security Policy](SECURITY.md) to
-  report vulnerabilities
-- In-depth guides live in **[`contribution/`](contribution/README.md)**: development setup, code style, testing, adding
-  templates, writing docs, and collaborating with AI agents and skills
-- Use the [issue templates](.github/ISSUE_TEMPLATE) for bugs, feature requests and template ideas
+Contributions of bug reports, `.riv` templates, format coverage, and documentation are welcome—see [CONTRIBUTING.md](CONTRIBUTING.md) to get started. Please report security vulnerabilities privately via [SECURITY.md](SECURITY.md).
 
-## Donations
-
-OpenRive is free and open source. If it saves you time, you can support its development:
+If OpenRive saves your team time, consider starring the repository or supporting development:
 
 | Network | Address |
-| --- | --- |
-| TON | `UQBglMTG79v4lv6j0CyhJSKaB8vNr704qUgcyA0CkUtGEZ7q` |
-| ETH, Base, BSC, Arbitrum | `0x39aAf891Ed40995dC5BAC792BC607630C2ecB09d` |
-| Bitcoin | `bc1qq0qyu27f3qvzfeued6qmhr635ffe6zcvk6v4gh` |
-| TRON | `TRkn78pomDFzB2LDYMwHLZrSiuJ4aZQxJF` |
-
-
-Thank you! Stars, bug reports and pull requests help too.
+| :--- | :--- |
+| **TON** | `UQBglMTG79v4lv6j0CyhJSKaB8vNr704qUgcyA0CkUtGEZ7q` |
+| **ETH / Base / BSC / Arbitrum** | `0x39aAf891Ed40995dC5BAC792BC607630C2ecB09d` |
+| **Bitcoin** | `bc1qq0qyu27f3qvzfeued6qmhr635ffe6zcvk6v4gh` |
+| **TRON** | `TRkn78pomDFzB2LDYMwHLZrSiuJ4aZQxJF` |
 
 ## License
 
-OpenRive is released under the [MIT License](LICENSE).
-
-OpenRive is an independent project and is not affiliated with or endorsed by Rive Inc. "Rive" is a trademark of
-its owner. The bundled Rive WASM runtime and the example files in `public/examples` are © Rive and distributed under
-the MIT license (see `apps/web/public/examples/LICENSE-rive-runtime.txt`). The Inter font is distributed under the SIL Open Font
-License (`apps/web/public/fonts/OFL.txt`).
+OpenRive is released under the [MIT License](LICENSE). OpenRive is an independent open-source project and is not affiliated with or endorsed by Rive Inc. The bundled Rive WASM runtime and example files in `public/examples` are © Rive and distributed under the MIT License (see `apps/web/public/examples/LICENSE-rive-runtime.txt`). The Inter font is distributed under the SIL Open Font License (`apps/web/public/fonts/OFL.txt`).
